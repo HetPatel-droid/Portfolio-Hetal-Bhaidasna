@@ -1,0 +1,107 @@
+/* Patent Card — Navy & Gold Theme */
+.patents {
+    background: #ffffff;
+    padding: 6rem 0;
+}
+
+.patents-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.patent-item {
+    background: #faf8f5;
+    padding: 3rem;
+    border-radius: 24px;
+    box-shadow: 0 8px 30px rgba(30, 58, 95, 0.06);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid #f0ebe5;
+    width: 100%;
+    text-align: center;
+}
+
+.patent-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(30, 58, 95, 0.12);
+    border-color: #c9956b;
+}
+
+.patent-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.patent-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d4a574;
+    font-size: 1.8rem;
+    box-shadow: 0 6px 20px rgba(30, 58, 95, 0.2);
+}
+
+.patent-status {
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.patent-status.pending {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    color: #92400e;
+}
+
+.patent-status.granted {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    color: #065f46;
+}
+
+.patent-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 1.25rem;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.patent-number {
+    color: #c9956b;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    text-align: left;
+}
+
+.patent-year {
+    color: #94a3b8;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 2px solid #f0ebe5;
+    text-align: left;
+}
+
+/* Mobile */
+@media screen and (max-width: 768px) {
+    .patents-grid { padding: 0 1rem; }
+    .patent-item { padding: 2rem; }
+    .patent-icon { width: 56px; height: 56px; font-size: 1.5rem; }
+    .patent-item h3 { font-size: 1.2rem; }
+    .patent-number { font-size: 0.9rem; }
+}

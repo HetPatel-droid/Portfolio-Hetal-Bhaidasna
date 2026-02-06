@@ -1,0 +1,420 @@
+/* ================================================================
+   CERTIFICATIONS SECTION — Premium Navy & Gold
+   Features: Floating background pattern, glassmorphism cards,
+   shine animation, provider color accents
+   ================================================================ */
+
+/* Section Base */
+.certifications {
+    background: linear-gradient(135deg, #0a0f1a 0%, #0f172a 30%, #1a2d4a 70%, #1e3a5f 100%);
+    padding: 7rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Floating background pattern — subtle grid of dots */
+.cert-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 1px 1px, rgba(212, 165, 116, 0.07) 1px, transparent 0);
+    background-size: 40px 40px;
+    z-index: 0;
+}
+
+/* Ambient glow orbs */
+.certifications::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(212, 165, 116, 0.08) 0%, transparent 65%);
+    top: -180px;
+    right: -120px;
+    border-radius: 50%;
+    animation: certOrb1 18s ease-in-out infinite;
+    z-index: 0;
+}
+
+.certifications::after {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(45, 90, 142, 0.1) 0%, transparent 65%);
+    bottom: -150px;
+    left: -100px;
+    border-radius: 50%;
+    animation: certOrb2 22s ease-in-out infinite;
+    z-index: 0;
+}
+
+@keyframes certOrb1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-30px, 25px) scale(1.1); }
+}
+
+@keyframes certOrb2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(25px, -20px) scale(1.08); }
+}
+
+/* Section Title */
+.certifications .section-title {
+    color: #ffffff;
+    margin-bottom: 0.75rem;
+    position: relative;
+    z-index: 1;
+}
+
+.certifications .section-title::after {
+    background: linear-gradient(90deg, #c9956b, #d4a574, #c9956b);
+}
+
+/* Subtitle */
+.cert-subtitle {
+    text-align: center;
+    color: rgba(212, 165, 116, 0.7);
+    font-size: 1.05rem;
+    font-weight: 400;
+    margin-bottom: 3.5rem;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 0.5px;
+}
+
+/* Grid */
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.75rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* ─── Card ─── */
+.cert-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(212, 165, 116, 0.12);
+    border-radius: 20px;
+    padding: 2rem 1.75rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* Top accent line per provider */
+.cert-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    transition: height 0.4s ease;
+}
+
+.cert-card[data-provider="coursera"]::before {
+    background: linear-gradient(90deg, #0056D2, #2196F3);
+}
+
+.cert-card[data-provider="nptel"]::before {
+    background: linear-gradient(90deg, #FF6B35, #FF9A5C);
+}
+
+.cert-card[data-provider="ibm"]::before {
+    background: linear-gradient(90deg, #054ADA, #4A90D9);
+}
+
+.cert-card[data-provider="microsoft"]::before {
+    background: linear-gradient(90deg, #00A4EF, #50C8FF);
+}
+
+/* Shine sweep on hover */
+.cert-shine {
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        115deg,
+        transparent 40%,
+        rgba(212, 165, 116, 0.06) 45%,
+        rgba(212, 165, 116, 0.12) 50%,
+        rgba(212, 165, 116, 0.06) 55%,
+        transparent 60%
+    );
+    transition: transform 0.8s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.cert-card:hover .cert-shine {
+    transform: translate(70%, 70%);
+}
+
+/* Hover state */
+.cert-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(212, 165, 116, 0.3);
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.3),
+        0 0 40px rgba(212, 165, 116, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.cert-card:hover::before {
+    height: 4px;
+}
+
+/* ─── Card Top (Logo + Provider) ─── */
+.cert-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+}
+
+.cert-logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    position: relative;
+    transition: all 0.4s ease;
+    flex-shrink: 0;
+}
+
+.cert-logo.coursera {
+    background: linear-gradient(135deg, #0056D2, #0073E6);
+    box-shadow: 0 6px 20px rgba(0, 86, 210, 0.3);
+}
+
+.cert-logo.nptel {
+    background: linear-gradient(135deg, #FF6B35, #FF8C42);
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.3);
+}
+
+.cert-logo.ibm {
+    background: linear-gradient(135deg, #054ADA, #1F70C1);
+    box-shadow: 0 6px 20px rgba(5, 74, 218, 0.3);
+}
+
+.cert-logo.microsoft {
+    background: linear-gradient(135deg, #00A4EF, #0078D4);
+    box-shadow: 0 6px 20px rgba(0, 164, 239, 0.3);
+}
+
+.cert-card:hover .cert-logo {
+    transform: scale(1.08) rotate(3deg);
+}
+
+/* Provider Badge */
+.cert-provider-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+}
+
+.cert-card[data-provider="coursera"] .cert-provider-badge {
+    background: rgba(0, 86, 210, 0.15);
+    color: #6CB4EE;
+    border: 1px solid rgba(0, 86, 210, 0.2);
+}
+
+.cert-card[data-provider="nptel"] .cert-provider-badge {
+    background: rgba(255, 107, 53, 0.12);
+    color: #FF9A5C;
+    border: 1px solid rgba(255, 107, 53, 0.2);
+}
+
+.cert-card[data-provider="ibm"] .cert-provider-badge {
+    background: rgba(5, 74, 218, 0.12);
+    color: #6CA0DC;
+    border: 1px solid rgba(5, 74, 218, 0.2);
+}
+
+.cert-card[data-provider="microsoft"] .cert-provider-badge {
+    background: rgba(0, 164, 239, 0.12);
+    color: #50C8FF;
+    border: 1px solid rgba(0, 164, 239, 0.2);
+}
+
+/* ─── Card Title ─── */
+.cert-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #f0ede8;
+    line-height: 1.4;
+    position: relative;
+    z-index: 1;
+    flex-grow: 1;
+}
+
+/* ─── Card Footer ─── */
+.cert-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(212, 165, 116, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+.cert-verified {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: rgba(212, 165, 116, 0.6);
+    letter-spacing: 0.3px;
+}
+
+.cert-verified i {
+    color: #d4a574;
+    font-size: 0.85rem;
+}
+
+/* ================================================================
+   CO-CURRICULAR ACTIVITIES TABLE — Updated
+   ================================================================ */
+.activities-table {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 2px 12px rgba(30, 58, 95, 0.06);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #f0ebe5;
+}
+
+.activities-table thead {
+    background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    color: white;
+}
+
+.activities-table thead th {
+    padding: 1.1rem 1.25rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.activities-table tbody tr {
+    border-bottom: 1px solid #f0ebe5;
+    transition: background 0.2s;
+}
+
+.activities-table tbody tr:hover { background: #faf8f5; }
+.activities-table tbody tr:last-child { border-bottom: none; }
+
+.activities-table tbody td {
+    padding: 1.1rem 1.25rem;
+    font-size: 0.9rem;
+}
+
+.activities-table tbody td:first-child {
+    color: #1a1a2e;
+    font-weight: 600;
+}
+
+.activities-table tbody td:first-child i {
+    color: #c9956b;
+    margin-right: 0.75rem;
+    font-size: 1rem;
+}
+
+.activities-table tbody td:last-child { color: #4a5568; }
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media screen and (max-width: 768px) {
+    .certifications {
+        padding: 4rem 1rem !important;
+    }
+
+    .cert-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.25rem !important;
+        padding: 0 !important;
+    }
+
+    .cert-card {
+        padding: 1.5rem 1.25rem 1.25rem !important;
+    }
+
+    .cert-logo {
+        width: 48px !important;
+        height: 48px !important;
+        font-size: 1.3rem !important;
+        border-radius: 12px !important;
+    }
+
+    .cert-card h3 {
+        font-size: 1rem !important;
+    }
+
+    .cert-subtitle {
+        font-size: 0.95rem !important;
+        margin-bottom: 2.5rem !important;
+        padding: 0 0.5rem !important;
+    }
+
+    .certifications::before {
+        width: 250px !important;
+        height: 250px !important;
+        top: -100px !important;
+        right: -100px !important;
+    }
+
+    .certifications::after {
+        width: 200px !important;
+        height: 200px !important;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .cert-card {
+        padding: 1.25rem 1rem 1rem !important;
+        gap: 1rem !important;
+    }
+
+    .cert-logo {
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 1.2rem !important;
+    }
+
+    .cert-provider-badge {
+        font-size: 0.7rem !important;
+        padding: 0.25rem 0.7rem !important;
+    }
+}

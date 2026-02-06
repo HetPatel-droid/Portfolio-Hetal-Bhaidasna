@@ -1,0 +1,392 @@
+/* ================================================================
+   GALLERY SECTION — Premium Navy & Gold Framed Gallery
+   Features: Decorative gold frames, corner ornaments, mat effect,
+   shine animation, captions, floating background
+   ================================================================ */
+
+/* Section Base */
+.gallery {
+    background: linear-gradient(135deg, #0a0f1a 0%, #0f172a 30%, #1a2d4a 70%, #1e3a5f 100%);
+    padding: 7rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Floating background pattern — subtle crosshatch */
+.gallery-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 1px 1px, rgba(212, 165, 116, 0.06) 1px, transparent 0);
+    background-size: 48px 48px;
+    z-index: 0;
+}
+
+/* Ambient glow orbs */
+.gallery::before {
+    content: '';
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, rgba(212, 165, 116, 0.08) 0%, transparent 65%);
+    top: -200px;
+    right: -150px;
+    border-radius: 50%;
+    animation: galleryOrb1 18s ease-in-out infinite;
+    z-index: 0;
+}
+
+.gallery::after {
+    content: '';
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(45, 90, 142, 0.1) 0%, transparent 65%);
+    bottom: -180px;
+    left: -120px;
+    border-radius: 50%;
+    animation: galleryOrb2 22s ease-in-out infinite;
+    z-index: 0;
+}
+
+@keyframes galleryOrb1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-35px, 30px) scale(1.12); }
+}
+
+@keyframes galleryOrb2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, -25px) scale(1.08); }
+}
+
+/* Section Title */
+.gallery .section-title {
+    color: #ffffff;
+    position: relative;
+    z-index: 1;
+}
+
+.gallery .section-title::after {
+    background: linear-gradient(90deg, #c9956b, #d4a574, #c9956b);
+}
+
+/* Subtitle */
+.gallery-subtitle {
+    text-align: center;
+    color: rgba(212, 165, 116, 0.7);
+    font-size: 1.05rem;
+    font-weight: 400;
+    margin-bottom: 3.5rem;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 0.5px;
+}
+
+/* ─── Grid ─── */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* ─── Gallery Item (wrapper) ─── */
+.gallery-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.gallery-item:hover {
+    transform: translateY(-10px);
+}
+
+/* ─── The Frame ─── */
+.gallery-frame {
+    position: relative;
+    background: linear-gradient(145deg, #2a1f0e 0%, #1a1408 20%, #2a1f0e 40%, #3d2c14 60%, #2a1f0e 80%, #1a1408 100%);
+    border-radius: 6px;
+    padding: 14px;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        0 2px 8px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(212, 165, 116, 0.15),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(212, 165, 116, 0.25);
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Frame inner ridge effect */
+.gallery-frame::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(212, 165, 116, 0.12);
+    border-radius: 4px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Frame outer glow on hover */
+.gallery-item:hover .gallery-frame {
+    border-color: rgba(212, 165, 116, 0.5);
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(212, 165, 116, 0.08),
+        inset 0 1px 0 rgba(212, 165, 116, 0.25),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ─── Gold Corner Ornaments ─── */
+.frame-corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    z-index: 3;
+    pointer-events: none;
+    transition: all 0.4s ease;
+}
+
+.frame-corner::before,
+.frame-corner::after {
+    content: '';
+    position: absolute;
+    background: linear-gradient(135deg, #d4a574, #c9956b, #b8844a);
+    border-radius: 1px;
+}
+
+/* Top-left */
+.frame-tl {
+    top: 8px;
+    left: 8px;
+}
+.frame-tl::before {
+    top: 0; left: 0;
+    width: 16px; height: 2px;
+}
+.frame-tl::after {
+    top: 0; left: 0;
+    width: 2px; height: 16px;
+}
+
+/* Top-right */
+.frame-tr {
+    top: 8px;
+    right: 8px;
+}
+.frame-tr::before {
+    top: 0; right: 0;
+    width: 16px; height: 2px;
+}
+.frame-tr::after {
+    top: 0; right: 0;
+    width: 2px; height: 16px;
+}
+
+/* Bottom-left */
+.frame-bl {
+    bottom: 8px;
+    left: 8px;
+}
+.frame-bl::before {
+    bottom: 0; left: 0;
+    width: 16px; height: 2px;
+}
+.frame-bl::after {
+    bottom: 0; left: 0;
+    width: 2px; height: 16px;
+}
+
+/* Bottom-right */
+.frame-br {
+    bottom: 8px;
+    right: 8px;
+}
+.frame-br::before {
+    bottom: 0; right: 0;
+    width: 16px; height: 2px;
+}
+.frame-br::after {
+    bottom: 0; right: 0;
+    width: 2px; height: 16px;
+}
+
+/* Corner glow on hover */
+.gallery-item:hover .frame-corner::before,
+.gallery-item:hover .frame-corner::after {
+    background: linear-gradient(135deg, #e8c49a, #d4a574, #c9956b);
+    box-shadow: 0 0 6px rgba(212, 165, 116, 0.4);
+}
+
+/* ─── Mat (inner border area) ─── */
+.gallery-mat {
+    position: relative;
+    background: linear-gradient(135deg, #f5f0eb, #ede5da, #f0ebe5);
+    border-radius: 3px;
+    padding: 8px;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.08),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+.gallery-mat img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 2px;
+    display: block;
+    background: linear-gradient(135deg, #faf8f5 0%, #f5f0eb 100%);
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.gallery-item:hover .gallery-mat img {
+    transform: scale(1.05);
+}
+
+/* ─── Shine Sweep ─── */
+.gallery-shine {
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        115deg,
+        transparent 40%,
+        rgba(255, 255, 255, 0.06) 45%,
+        rgba(255, 255, 255, 0.12) 50%,
+        rgba(255, 255, 255, 0.06) 55%,
+        transparent 60%
+    );
+    transition: transform 0.8s ease;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.gallery-item:hover .gallery-shine {
+    transform: translate(70%, 70%);
+}
+
+/* ─── Caption ─── */
+.gallery-caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 0 0.25rem;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: all 0.4s ease 0.1s;
+}
+
+.gallery-item:hover .gallery-caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.gallery-caption i {
+    color: #d4a574;
+    font-size: 0.8rem;
+}
+
+.gallery-caption span {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.75);
+    letter-spacing: 0.5px;
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media screen and (max-width: 768px) {
+    .gallery {
+        padding: 4rem 1rem !important;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+        padding: 0 !important;
+    }
+
+    .gallery-item {
+        max-width: 400px !important;
+        margin: 0 auto !important;
+        width: 100% !important;
+    }
+
+    .gallery-frame {
+        padding: 10px !important;
+    }
+
+    .gallery-mat {
+        padding: 6px !important;
+    }
+
+    .gallery-caption {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+    }
+
+    .gallery-subtitle {
+        font-size: 0.95rem !important;
+        padding: 0 0.5rem !important;
+        margin-bottom: 2.5rem !important;
+    }
+
+    .gallery::before {
+        width: 280px !important;
+        height: 280px !important;
+        top: -120px !important;
+        right: -120px !important;
+    }
+
+    .gallery::after {
+        width: 220px !important;
+        height: 220px !important;
+    }
+
+    .frame-corner {
+        width: 16px !important;
+        height: 16px !important;
+    }
+
+    .frame-tl, .frame-tr, .frame-bl, .frame-br {
+        top: auto; bottom: auto; left: auto; right: auto;
+    }
+    .frame-tl { top: 6px !important; left: 6px !important; }
+    .frame-tr { top: 6px !important; right: 6px !important; }
+    .frame-bl { bottom: 6px !important; left: 6px !important; }
+    .frame-br { bottom: 6px !important; right: 6px !important; }
+
+    .frame-corner::before { width: 12px !important; }
+    .frame-corner::after { height: 12px !important; }
+}
+
+@media screen and (max-width: 480px) {
+    .gallery-frame {
+        padding: 8px !important;
+    }
+
+    .gallery-mat {
+        padding: 5px !important;
+    }
+
+    .gallery-caption span {
+        font-size: 0.8rem !important;
+    }
+
+    .gallery-grid {
+        gap: 1.5rem !important;
+    }
+}
